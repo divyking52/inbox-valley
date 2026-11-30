@@ -295,7 +295,7 @@
     .steps li.is-on em { color: #fff; }
     .steps li:last-child.is-on .step-mark { background: var(--sun); border-color: var(--deep); }
     .steps li:last-child.is-on em { color: var(--deep); }
-    .problem { overflow: clip; }
+    .problem { position: relative; z-index: 4; background: #fff; overflow: clip; margin-top: -14vh; border-radius: 36px 36px 0 0; box-shadow: 0 -28px 50px rgba(18, 53, 42, .1); }
 
     .calc-sec { background: #fff; }
     .calc-sec h2 { max-width: 16ch; margin-bottom: 14px; }

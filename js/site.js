@@ -279,6 +279,34 @@ const SITE = {
       }
     }
 
+    function stackProblem(page) {
+      const how = page.querySelector("#how");
+      const problem = page.querySelector("#problem");
+      const sticky = how && how.querySelector(".journey-sticky");
+      if (!how || !problem || !sticky || reduce) return;
+      gsap.fromTo(sticky, { scale: 1, y: 0 }, {
+        scale: 0.94,
+        y: -28,
+        ease: "none",
+        scrollTrigger: {
+          trigger: problem,
+          start: "top bottom",
+          end: "top 18%",
+          scrub: true
+        }
+      });
+      gsap.fromTo(problem, { y: 90 }, {
+        y: 0,
+        ease: "none",
+        scrollTrigger: {
+          trigger: problem,
+          start: "top bottom",
+          end: "top top",
+          scrub: true
+        }
+      });
+    }
+
     function slideIn(el, index) {
       if (!el || reduce || !window.gsap || !window.ScrollTrigger) return;
       const fromLeft = index % 2 === 0;
@@ -381,6 +409,7 @@ const SITE = {
         });
         syncMilestones(page, 0);
         followPath(path, traveler, 0);
+        stackProblem(page);
 
         const who = page.querySelector("#who");
         const orbit = who && page.querySelector("#orbit");
@@ -529,6 +558,7 @@ const SITE = {
 
         const portal = page.querySelector(".why-portal");
         if (portal) slideIn(portal, 1);
+        stackProblem(page);
       });
 
       pageMM.add("(min-width: 1px)", () => {
