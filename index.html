@@ -36,6 +36,7 @@
       <a href="/features/">What you get</a>
       <a href="/compare/">Compare</a>
       <a href="/faq/">FAQ</a>
+      <a href="/blog/">Blog</a>
     </nav>
     <a class="btn btn-primary magnetic" data-signup href="/start/" aria-label="Start my free month"><span class="long">Start my free month</span><span class="short">Start free</span></a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav-screen" aria-label="Open menu"><span></span><span></span></button>
@@ -284,12 +285,10 @@
       </section>
 
       <section class="section calc-sec" id="calculator">
-        <div class="wrap calc-layout">
-          <div>
-            <p class="kicker">A starting count</p>
-            <h2>How many inboxes should I start with?</h2>
-            <p class="method">Five is a good start. Once warmed up, each inbox can send about 30–50 cold emails a day. This estimate uses 40, the middle of that range, and rounds up. It is not a safe sending limit.</p>
-          </div>
+        <div class="wrap">
+          <p class="kicker">A starting count</p>
+          <h2>How many inboxes should I start with?</h2>
+          <p class="method">Five is a good start. Once warmed up, each inbox can send about 30–50 cold emails a day. This estimate uses 40, the middle of that range, and rounds up. It is not a safe sending limit.</p>
           <div class="calc-board js-calc">
             <div class="calc-control">
               <label for="home-volume">Emails you want to send in a day</label>
@@ -299,12 +298,12 @@
             <div class="calc-results">
               <p class="calc-figure"><span class="big-num js-inboxes">5</span> <span>inboxes</span></p>
               <p class="js-capacity">About 150–250 emails a day once warmed.</p>
+            </div>
+            <div class="calc-plans">
+              <label class="price-line"><input type="radio" name="home-plan" value="valley" checked> <span>Valley plan</span> <strong class="js-valley">$15/mo</strong></label>
+              <label class="price-line"><input type="radio" name="home-plan" value="own"> <span>Own domain</span> <strong class="js-own">$10/mo</strong></label>
               <p class="js-span">If each inbox sends near 50 a day, 4 might be enough. If you stay near 30, plan on 7.</p>
-              <div class="price-rows">
-                <label class="price-line"><input type="radio" name="home-plan" value="valley" checked> <span>Valley plan</span> <strong class="js-valley">$15/mo</strong></label>
-                <label class="price-line"><input type="radio" name="home-plan" value="own"> <span>Own domain</span> <strong class="js-own">$10/mo</strong></label>
-                <p class="price-diff">Own domain costs <span class="js-diff">$5/mo</span> less.</p>
-              </div>
+              <p class="price-diff">Own domain costs <span class="js-diff">$5/mo</span> less.</p>
               <p class="js-chosen">Valley plan for this count is $15/mo. Own domain is $5 a month less than the Valley plan.</p>
               <p class="js-mailinfra" hidden></p>
             </div>
