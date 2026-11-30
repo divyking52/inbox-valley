@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/site.css?v=motion">
   <script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reduce');</script>
 </head>
 <body>
@@ -54,8 +54,8 @@
   </div>
   <main id="main" tabindex="-1">
     <article class="page page-home is-active" data-route="/">
-      <section class="hero" id="top">
-        <div class="hero-grid">
+      <section class="hero is-hand" id="top">
+        <div class="hero-stage">
           <div class="hero-copy">
             <p class="badge"><i></i> First month free</p>
             <h1 class="js-split" aria-label="Use your cold email inboxes free for a month. Pay after, if you're staying.">
@@ -71,61 +71,103 @@
             <p class="fine">After the first month: $3 an inbox, or $2 if you bring your own domain.</p>
             <p class="pending"><strong>Launch placeholder.</strong> Whether a card is required at signup is not confirmed yet.</p>
           </div>
-          <div class="hero-scene">
-            <canvas class="hero-particles" aria-hidden="true"></canvas>
-            <img class="hero-photo" src="images/hero-valley.jpg" alt="A misty pine valley in morning light" width="960" height="540">
-            <svg class="topo" viewBox="0 0 700 760" aria-hidden="true">
-              <path fill="none" stroke="#1F7A55" stroke-width="1.5" d="M90 530C90 300 210 150 360 150c160 0 270 160 270 360 0 150-110 210-270 190C200 680 90 640 90 530Z"/>
-              <path fill="none" stroke="#1F7A55" stroke-width="1.5" d="M140 520c0-190 90-310 220-310s230 120 230 300c0 130-90 190-230 176-130-12-220-70-220-166Z"/>
-              <path fill="none" stroke="#1F7A55" stroke-width="1.5" d="M190 510c4-150 70-250 170-250s176 100 172 240c-4 110-70 156-172 144-110-12-174-60-170-134Z"/>
-              <path fill="none" stroke="#12352A" stroke-width="2" d="M240 500c6-110 50-190 120-190s122 78 118 180c-4 86-48 122-118 112-78-10-126-48-120-102Z"/>
+          <div class="hero-hand">
+            <img src="images/hero-hand-phone.png?v=cut3" alt="A hand holding a phone showing Inbox Valley" width="880" height="630" fetchpriority="high" decoding="async">
+            <div class="phone-ui" aria-hidden="true">
+              <p class="phone-brand">Inbox Valley</p>
+              <p class="phone-free">First month free</p>
+              <div class="phone-row"><span>Inbox</span><strong>ava@tryyourbrand.com</strong><em>Inboxes ready</em></div>
+              <div class="phone-row"><span>Inbox</span><strong>sam@tryyourbrand.com</strong><em>On from day one</em></div>
+              <div class="phone-bill"><span>Day 30</span><strong>First bill</strong><em>$3 or $2 / inbox</em></div>
+            </div>
+            <svg class="mail-flight" viewBox="0 0 80 220" aria-hidden="true">
+              <g class="mail m1">
+                <rect x="0" y="7" width="34" height="22" rx="2" fill="#F6F1E6" stroke="#12352A" stroke-width="1.2"/>
+                <path d="M1 8h32L17 20z" fill="#E07A3A"/>
+              </g>
+              <g class="mail m2">
+                <rect x="0" y="7" width="30" height="20" rx="2" fill="#F6F1E6" stroke="#12352A" stroke-width="1.2"/>
+                <path d="M1 8h28L15 18z" fill="#F4A340"/>
+              </g>
+              <g class="mail m3">
+                <rect x="0" y="7" width="32" height="21" rx="2" fill="#F6F1E6" stroke="#12352A" stroke-width="1.2"/>
+                <path d="M1 8h30L16 19z" fill="#C45C32"/>
+              </g>
             </svg>
-            <div class="float-card fc1"><span>Inbox</span><strong>ava@tryyourbrand.com</strong><span>Inboxes ready</span></div>
-            <div class="float-card fc2"><span>Inbox</span><strong>sam@tryyourbrand.com</strong><span>On from day one</span></div>
-            <div class="float-card fc3"><span>Day 30</span><strong>First bill</strong><span>$3 or $2 / inbox</span></div>
-            <div class="env e1"><svg viewBox="0 0 22 16" fill="none"><rect x="1" y="1" width="20" height="14" rx="2" stroke="#12352A"/><path d="M2 3l9 6 9-6" stroke="#1F7A55"/></svg></div>
-            <div class="env e2"><svg viewBox="0 0 22 16" fill="none"><rect x="1" y="1" width="20" height="14" rx="2" stroke="#12352A"/><path d="M2 3l9 6 9-6" stroke="#1F7A55"/></svg></div>
-            <div class="env e3"><svg viewBox="0 0 22 16" fill="none"><rect x="1" y="1" width="20" height="14" rx="2" stroke="#12352A"/><path d="M2 3l9 6 9-6" stroke="#1F7A55"/></svg></div>
           </div>
         </div>
-        <div class="strip-wrap">
-          <ol class="strip">
-            <li><a href="/#how"><span>Day 01</span><strong>Inboxes ready</strong></a></li>
-            <li><a href="/#how"><span>Day 10</span><strong>First replies</strong></a></li>
-            <li><a href="/#how"><span>Day 30</span><strong>First bill</strong></a></li>
-          </ol>
-        </div>
       </section>
+      <div class="strip-wrap">
+        <ol class="strip">
+          <li><a href="/#how"><span>Day 01</span><strong>Inboxes ready</strong></a></li>
+          <li><a href="/#how"><span>Day 10</span><strong>First replies</strong></a></li>
+          <li><a href="/#how"><span>Day 30</span><strong>First bill</strong></a></li>
+        </ol>
+      </div>
 
       <section class="journey" id="how">
         <div class="journey-sticky">
-          <div class="wrap">
+          <div class="wrap month-play" id="monthPlay">
             <h2>How the free month works</h2>
-          </div>
-          <div class="journey-stage wrap-l">
-            <svg class="river" viewBox="0 0 1200 420" aria-hidden="true">
-              <path id="riverPath" d="M30 250C150 250 190 340 320 290C470 230 490 70 660 110C850 154 880 330 1060 250C1140 214 1160 170 1180 190" fill="none" stroke="#1F7A55" stroke-width="2"/>
-              <circle id="traveler" r="8" fill="#F4A340" stroke="#12352A" stroke-width="2" cx="30" cy="250"/>
-            </svg>
-            <div class="milestones">
-              <article class="milestone m1">
+            <div class="month-stage" aria-live="polite">
+              <article class="month-pane is-on" data-stop="1">
                 <p class="kicker">Day 01</p>
                 <h3>Inboxes ready</h3>
                 <div class="mini-inbox"><span>ava@tryyourbrand.com</span><span>SPF, DKIM, DMARC added</span></div>
                 <p>We register the domain, create the inboxes and add the technical records.</p>
               </article>
-              <article class="milestone m2">
+              <article class="month-pane" data-stop="10" hidden>
                 <p class="kicker">Day 10</p>
                 <h3>First replies</h3>
                 <div class="replies"><span>New reply · 2m</span><span>New reply · 18m</span></div>
                 <p>You'll usually see first replies in this stretch if your list and message are decent.</p>
               </article>
-              <article class="milestone m3">
+              <article class="month-pane is-bill" data-stop="30" hidden>
                 <p class="kicker">Day 30</p>
                 <h3>First bill</h3>
                 <p class="bill-amt">$3 <small>or $2</small></p>
                 <p>Keep going and your first bill arrives. Want out? Cancel before day 30 and you pay nothing.</p>
               </article>
+              <div class="month-phone" aria-hidden="true">
+                <div class="month-device">
+                  <div class="device-side"></div>
+                  <div class="device-face">
+                    <i class="device-island"></i>
+                    <div class="device-screen">
+                      <div class="device-pane" data-face="1">
+                        <p>Day 01</p>
+                        <strong>Inboxes ready</strong>
+                        <span>ava@tryyourbrand.com</span>
+                        <span>SPF, DKIM, DMARC added</span>
+                        <em>We register the domain, create the inboxes and add the technical records.</em>
+                      </div>
+                      <div class="device-pane" data-face="10" hidden>
+                        <p>Day 10</p>
+                        <strong>First replies</strong>
+                        <span>New reply · 2m</span>
+                        <span>New reply · 18m</span>
+                        <em>You'll usually see first replies in this stretch if your list and message are decent.</em>
+                      </div>
+                      <div class="device-pane is-bill" data-face="30" hidden>
+                        <p>Day 30</p>
+                        <strong>First bill</strong>
+                        <b>$3 <small>or $2</small></b>
+                        <em>Keep going and your first bill arrives. Want out? Cancel before day 30 and you pay nothing.</em>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="month-dial">
+              <div class="month-rail" aria-hidden="true"><span class="month-fill"></span></div>
+              <label class="sr" for="monthDial">Day of the free month</label>
+              <input id="monthDial" type="range" min="1" max="30" value="1" aria-valuemin="1" aria-valuemax="30" aria-valuenow="1" aria-valuetext="Day 1">
+              <div class="month-stops">
+                <button type="button" data-stop="1" aria-pressed="true"><b>01</b> Inboxes ready</button>
+                <button type="button" data-stop="10" aria-pressed="false"><b>10</b> First replies</button>
+                <button type="button" data-stop="30" aria-pressed="false"><b>30</b> First bill</button>
+              </div>
             </div>
           </div>
         </div>
@@ -175,17 +217,17 @@
               <path d="M16 68c14-22 22-22 32-8 8 12 12 12 20 0" fill="none" stroke="#12352A" stroke-width="1.6"/>
             </svg>
             <article class="orbit-card">
-              <img class="card-photo" src="images/who-founders.jpg" alt="A quiet desk looking out over a green valley" width="640" height="420">
+              <div class="card-photo-frame"><img class="card-photo" src="images/who-founders.jpg" alt="A quiet desk looking out over a green valley" width="640" height="420" loading="lazy"></div>
               <h3>Founders</h3>
               <p>Founders doing their own sales before hiring anyone.</p>
             </article>
             <article class="orbit-card">
-              <img class="card-photo" src="images/who-solo.jpg" alt="A single path through pines" width="640" height="420">
+              <div class="card-photo-frame"><img class="card-photo" src="images/who-solo.jpg" alt="A single path through pines" width="640" height="420" loading="lazy"></div>
               <h3>Freelancers</h3>
               <p>Freelancers and solo SDRs who need a handful of inboxes.</p>
             </article>
             <article class="orbit-card">
-              <img class="card-photo" src="images/who-agency.jpg" alt="A few ridges meeting in one valley" width="640" height="420">
+              <div class="card-photo-frame"><img class="card-photo" src="images/who-agency.jpg" alt="A few ridges meeting in one valley" width="640" height="420" loading="lazy"></div>
               <h3>New agencies</h3>
               <p>New agencies with their first couple of clients.</p>
             </article>
@@ -238,49 +280,52 @@
             <p class="mailinfra-line"><a href="/features/">What's included, in plain English</a></p>
           </div>
           <div class="eco-stage">
-            <svg class="eco-svg" viewBox="0 0 520 360" aria-hidden="true">
-              <g class="eco-draw is-on">
-                <rect x="70" y="70" width="150" height="100" rx="12"/>
-                <path d="M82 86l63 40 63-40"/>
-                <rect x="250" y="110" width="180" height="110" rx="12"/>
-                <path d="M264 128l78 48 78-48"/>
-                <circle class="mark" cx="410" cy="96" r="8"/>
-                <text x="70" y="220">ava@tryyourbrand.com</text>
-              </g>
-              <g class="eco-draw">
-                <rect x="40" y="140" width="180" height="70" rx="35"/>
-                <text x="62" y="182">yourbrand.com</text>
-                <path d="M240 175h40"/>
-                <rect x="290" y="130" width="190" height="90" rx="16"/>
-                <text x="310" y="168">tryyourbrand.com</text>
-                <text x="310" y="194">sending only</text>
-              </g>
-              <g class="eco-draw">
-                <rect x="40" y="70" width="130" height="70" rx="10"/>
-                <text x="78" y="112">SPF</text>
-                <rect x="195" y="70" width="130" height="70" rx="10"/>
-                <text x="226" y="112">DKIM</text>
-                <rect x="350" y="70" width="130" height="70" rx="10"/>
-                <text x="374" y="112">DMARC</text>
-                <path d="M70 190h380"/>
-                <text x="70" y="230">Added for you</text>
-              </g>
-              <g class="eco-draw">
-                <path d="M60 280 V180"/>
-                <path d="M150 280 V140"/>
-                <path d="M240 280 V90"/>
-                <path d="M330 280 V60"/>
-                <path d="M40 280h360"/>
-                <text x="48" y="310">Day 1</text>
-                <text x="300" y="310">Warmed</text>
-              </g>
-              <g class="eco-draw">
-                <circle cx="200" cy="120" r="46"/>
-                <path d="M150 230c20-40 80-40 100 0"/>
-                <circle class="mark" cx="320" cy="150" r="10"/>
-                <text x="110" y="280">Help from a real person</text>
-              </g>
-            </svg>
+            <div class="month-phone eco-phone" aria-hidden="true">
+              <div class="month-device">
+                <div class="device-side"></div>
+                <div class="device-face">
+                  <i class="device-island"></i>
+                  <div class="device-screen">
+                    <div class="eco-draw device-pane is-on">
+                      <p>01</p>
+                      <strong>Google Workspace</strong>
+                      <span>ava@tryyourbrand.com</span>
+                      <span>Inboxes ready</span>
+                      <em>Real Gmail accounts on your own domain.</em>
+                    </div>
+                    <div class="eco-draw device-pane">
+                      <p>02</p>
+                      <strong>Sending domain</strong>
+                      <span>yourbrand.com</span>
+                      <span>tryyourbrand.com · sending only</span>
+                      <em>Your main company email stays separate.</em>
+                    </div>
+                    <div class="eco-draw device-pane">
+                      <p>03</p>
+                      <strong>SPF, DKIM, DMARC</strong>
+                      <span>SPF</span>
+                      <span>DKIM</span>
+                      <span>DMARC</span>
+                      <em>Added for you. You don't touch any settings.</em>
+                    </div>
+                    <div class="eco-draw device-pane">
+                      <p>04</p>
+                      <strong>Warm-up</strong>
+                      <i class="warm-bars" aria-hidden="true"><b></b><b></b><b></b><b></b></i>
+                      <span>Day 1</span>
+                      <span>Warmed</span>
+                      <em>Running from day one.</em>
+                    </div>
+                    <div class="eco-draw device-pane">
+                      <p>05</p>
+                      <strong>A real person</strong>
+                      <i class="person-mark" aria-hidden="true"></i>
+                      <em>Help from a real person when you're not sure about something.</em>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -388,7 +433,9 @@
           </div>
         </div>
         <div class="why-close">
-          <img class="why-photo" src="images/hero-valley.jpg" alt="A misty pine valley in morning light" width="640" height="360" loading="lazy">
+          <div class="why-photo-frame">
+            <img class="why-photo" src="images/hero-valley.jpg" alt="A misty pine valley in morning light" width="640" height="360" loading="lazy">
+          </div>
           <p>If they don't work for you, we'd rather know early than lock you into something.</p>
         </div>
       </section>
@@ -400,33 +447,19 @@
         </svg>
         <div class="wrap">
           <div>
-            <h2>Try it for a month. It costs you nothing to find out.</h2>
+            <h2 class="js-split" aria-label="Try it for a month. It costs you nothing to find out.">
+              <span class="line">Try it for a month.</span>
+              <span class="line">It costs you nothing</span>
+              <span class="line">to find out.</span>
+            </h2>
             <a class="btn btn-sun magnetic" data-signup href="/start/">Start my free month</a>
           </div>
           <div class="finale-art">
-            <svg class="finale-draw" viewBox="0 0 520 400" role="img" aria-label="A path through the valley, from the first inboxes to day 30">
-              <path class="hill fdraw" d="M-20 250c80-78 150-36 230-86s150-18 210 16 80 28 120-8"/>
-              <path class="hill fdraw" d="M-20 300c90-64 160-24 250-72s160-6 190 22 70 18 110-4"/>
-              <path class="hill fdraw" d="M-20 348c100-52 170-12 250-48s150 8 180 28 60 10 120 2"/>
-              <path class="fscene fdraw" d="M28 318c78-16 108-72 168-78s96 18 150-8 86-46 146-78"/>
-              <g transform="translate(46 262)">
-                <rect width="72" height="48" rx="8" fill="#12352A" stroke="#E4F2EA" stroke-width="1.6"/>
-                <path d="M6 10l30 18 30-18" fill="none" stroke="#F4A340" stroke-width="1.6"/>
-              </g>
-              <g transform="translate(214 196)">
-                <rect width="72" height="48" rx="8" fill="#12352A" stroke="#E4F2EA" stroke-width="1.6"/>
-                <path d="M6 10l30 18 30-18" fill="none" stroke="#F4A340" stroke-width="1.6"/>
-                <circle cx="58" cy="8" r="7" fill="#F4A340"/>
-              </g>
-              <g transform="translate(392 118)">
-                <rect width="72" height="48" rx="8" fill="#12352A" stroke="#E4F2EA" stroke-width="1.6"/>
-                <path d="M6 10l30 18 30-18" fill="none" stroke="#E4F2EA" stroke-width="1.6"/>
-              </g>
-              <circle cx="454" cy="108" r="11" fill="#F4A340" stroke="#12352A" stroke-width="2"/>
-            </svg>
+            <img src="images/finale-path.png" alt="Three envelopes climbing a path through a pine valley" width="1024" height="1024" loading="lazy">
           </div>
         </div>
       </section>
+    </article>
   </main>
   <footer class="footer">
     <svg class="footer-map" viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -470,6 +503,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/Flip.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="js/site.js"></script>
+  <script src="js/site.js?v=motion"></script>
 </body>
 </html>
