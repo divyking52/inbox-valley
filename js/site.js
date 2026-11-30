@@ -279,6 +279,54 @@ const SITE = {
       }
     }
 
+    function slideIn(el, index) {
+      if (!el || reduce || !window.gsap || !window.ScrollTrigger) return;
+      const fromLeft = index % 2 === 0;
+      gsap.from(el, {
+        x: fromLeft ? -68 : 68,
+        autoAlpha: 0,
+        filter: "blur(16px)",
+        duration: 0.9,
+        ease: "power3.out",
+        scrollTrigger: { trigger: el, start: "top 88%", once: true },
+        onComplete() { gsap.set(el, { clearProps: "filter" }); }
+      });
+    }
+
+    function initSlideReveal() {
+      if (reduce || !window.gsap || !window.ScrollTrigger) return;
+      const nodes = document.querySelectorAll([
+        ".problem-copy",
+        ".who h2",
+        ".eco-list li",
+        ".eco-stage",
+        ".method",
+        ".calc-control",
+        ".calc-results",
+        ".calc-plans .price-line",
+        ".compare-board",
+        ".why-lead",
+        ".why-close",
+        ".finale .wrap > div",
+        ".feature-block",
+        ".day-list li",
+        ".price-card",
+        ".picks article",
+        ".feature-post",
+        ".post-card",
+        ".faq-btn",
+        ".article h2",
+        ".article > p"
+      ].join(","));
+      let index = 0;
+      nodes.forEach((el) => {
+        if (el.dataset.slide === "1") return;
+        el.dataset.slide = "1";
+        slideIn(el, index);
+        index += 1;
+      });
+    }
+
     function armDraw(path) {
       const len = path.getTotalLength() || 1;
       gsap.set(path, { attr: { "stroke-dasharray": len, "stroke-dashoffset": len } });
@@ -416,14 +464,8 @@ const SITE = {
 
       pageMM.add("(max-width: 899px)", () => {
         const miles = page.querySelectorAll(".milestone");
-        miles.forEach((card) => {
-          gsap.from(card, {
-            y: 28,
-            autoAlpha: 0,
-            duration: 0.55,
-            ease: "power2.out",
-            scrollTrigger: { trigger: card, start: "top 88%", once: true }
-          });
+        miles.forEach((card, index) => {
+          slideIn(card, index);
           ScrollTrigger.create({
             trigger: card,
             start: "top 62%",
@@ -438,13 +480,7 @@ const SITE = {
           const cards = orbit.querySelectorAll(".orbit-card");
           const marks = who.querySelectorAll("[data-who]");
           cards.forEach((card, i) => {
-            gsap.from(card, {
-              y: 32,
-              autoAlpha: 0,
-              duration: 0.55,
-              ease: "power2.out",
-              scrollTrigger: { trigger: card, start: "top 90%", once: true }
-            });
+            slideIn(card, i);
             ScrollTrigger.create({
               trigger: card,
               start: "top 58%",
@@ -492,27 +528,7 @@ const SITE = {
         }
 
         const portal = page.querySelector(".why-portal");
-        if (portal) {
-          gsap.from(portal, {
-            y: 36,
-            scale: 0.94,
-            autoAlpha: 0,
-            duration: 0.7,
-            ease: "power2.out",
-            scrollTrigger: { trigger: portal, start: "top 85%", once: true }
-          });
-        }
-
-        const calc = page.querySelector(".calc-board");
-        if (calc) {
-          gsap.from(calc, {
-            y: 24,
-            autoAlpha: 0,
-            duration: 0.6,
-            ease: "power2.out",
-            scrollTrigger: { trigger: calc, start: "top 88%", once: true }
-          });
-        }
+        if (portal) slideIn(portal, 1);
       });
 
       pageMM.add("(min-width: 1px)", () => {
@@ -547,18 +563,22 @@ const SITE = {
         }
         page.querySelectorAll(".order-row").forEach((row) => {
           gsap.from(row.querySelector(".order-old"), {
-            x: -18,
+            x: -56,
             autoAlpha: 0,
-            duration: 0.5,
-            ease: "power2.out",
-            scrollTrigger: { trigger: row, start: "top 84%", once: true }
+            filter: "blur(12px)",
+            duration: 0.75,
+            ease: "power3.out",
+            scrollTrigger: { trigger: row, start: "top 86%", once: true },
+            onComplete() { gsap.set(row.querySelector(".order-old"), { clearProps: "filter" }); }
           });
           gsap.from(row.querySelector(".order-new"), {
-            x: 18,
+            x: 56,
             autoAlpha: 0,
-            duration: 0.5,
-            ease: "power2.out",
-            scrollTrigger: { trigger: row, start: "top 84%", once: true }
+            filter: "blur(12px)",
+            duration: 0.75,
+            ease: "power3.out",
+            scrollTrigger: { trigger: row, start: "top 86%", once: true },
+            onComplete() { gsap.set(row.querySelector(".order-new"), { clearProps: "filter" }); }
           });
           ScrollTrigger.create({
             trigger: row,
@@ -585,14 +605,6 @@ const SITE = {
           }
         });
         }
-        gsap.from(page.querySelectorAll(".why-lead h2, .why-close p"), {
-          y: 28,
-          autoAlpha: 0,
-          stagger: 0.12,
-          duration: 0.7,
-          ease: "power2.out",
-          scrollTrigger: { trigger: page.querySelector("#why"), start: "top 72%", once: true }
-        });
         const whyPath = page.querySelector("#whyPath");
         const whyDot = page.querySelector("#whyDot");
         if (whyPath && whyDot) {
@@ -1073,6 +1085,7 @@ const SITE = {
       bindCursor();
       markNav();
       initPageMotion();
+      initSlideReveal();
       window.addEventListener("hashchange", scrollToHash);
       if (document.fonts && document.fonts.ready && window.ScrollTrigger) {
         document.fonts.ready.then(() => {

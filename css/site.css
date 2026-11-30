@@ -544,11 +544,14 @@
       .why-close { grid-template-columns: 1fr; gap: 18px; padding-top: 8px; }
       .why-photo { height: 200px; }
       .why-close p { max-width: 18ch; }
-      .why-scroll { left: auto; right: 0; top: 10vh; width: 42vw; height: 64vh; }
+      .why-scroll { left: auto; right: 0; top: 0; width: 42vw; height: 160px; }
+      .why-valley { min-height: 0; padding: 8px 0 4px; }
+      .why-portal { width: calc(100% - 28px); height: auto; min-height: 0; padding: 64px 24px 56px; border-radius: 28px; }
+      .why-valley p { font-size: clamp(2.35rem, 11vw, 3.15rem); max-width: 11ch; }
+      .why-lip { height: 44px; }
       .finale .wrap { grid-template-columns: 1fr; }
       .finale-art { justify-self: start; max-width: 360px; }
       .faq-hero { grid-template-columns: 1fr; }
-      .why-valley { min-height: 0; }
     }
     @media (min-width: 900px) {
       .ecosystem.section { padding: 0; }
