@@ -254,6 +254,83 @@ const SITE = {
       });
     }
 
+    function orbitHero(scene) {
+      if (!scene || scene.dataset.orbit === "1" || reduce) return;
+      const canvas = scene.querySelector(".hero-particles");
+      if (!canvas) return;
+      scene.dataset.orbit = "1";
+      scene.classList.add("is-orbit");
+      const ctx = canvas.getContext("2d");
+      const count = window.matchMedia("(max-width: 899px)").matches ? 420 : 900;
+      const pts = [];
+      for (let i = 0; i < count; i++) {
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        const radius = 0.92 + Math.random() * 0.12;
+        pts.push({
+          x: radius * Math.sin(phi) * Math.cos(theta),
+          y: radius * Math.cos(phi) * 0.78,
+          z: radius * Math.sin(phi) * Math.sin(theta)
+        });
+      }
+      const cards = Array.from(scene.querySelectorAll(".float-card"));
+      const envs = Array.from(scene.querySelectorAll(".env"));
+      let rot = 0;
+      let born = 0;
+      const frame = () => {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        rot += 0.005;
+        const cx = w / 2;
+        const cy = h / 2;
+        const scale = Math.min(w, h) * 0.46;
+        const cos = Math.cos(rot);
+        const sin = Math.sin(rot);
+        const dots = pts.map((p) => {
+          const x = p.x * cos - p.z * sin;
+          const z = p.x * sin + p.z * cos;
+          const depth = 1.6 / (2.4 - z);
+          return { x: cx + x * scale * depth, y: cy + p.y * scale * depth, z, s: (z + 1.2) * 1.15 };
+        });
+        dots.sort((a, b) => a.z - b.z);
+        dots.forEach((d) => {
+          const front = d.z > 0.15;
+          ctx.fillStyle = front ? "rgba(244,163,64," + (0.35 + d.z * 0.45) + ")" : "rgba(31,122,85," + (0.18 + (d.z + 1) * 0.22) + ")";
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, Math.max(0.8, d.s), 0, Math.PI * 2);
+          ctx.fill();
+        });
+        born = Math.min(1, born + 0.02);
+        const rx = scene.clientWidth * 0.3;
+        const ry = scene.clientHeight * 0.26;
+        cards.forEach((card, i) => {
+          const angle = rot * 0.72 + (i * Math.PI * 2) / cards.length;
+          const depth = (Math.sin(angle) + 1) / 2;
+          const x = Math.cos(angle) * rx;
+          const y = Math.sin(angle) * ry;
+          card.style.transform = "translate(calc(-50% + " + x + "px), calc(-50% + " + y + "px)) scale(" + (0.88 + depth * 0.16) + ")";
+          card.style.zIndex = String(4 + Math.round(depth * 5));
+          card.style.opacity = String(born * (0.78 + depth * 0.22));
+        });
+        envs.forEach((env, i) => {
+          const angle = rot * 1.15 + 0.8 + (i * Math.PI * 2) / envs.length;
+          const x = Math.cos(angle) * rx * 0.72;
+          const y = Math.sin(angle) * ry * 0.62;
+          env.style.transform = "translate(calc(-50% + " + x + "px), calc(-50% + " + y + "px))";
+          env.style.opacity = String(born);
+        });
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    }
+
     function playHero(page) {
       if (!window.gsap || introPlayed) return;
       introPlayed = true;
@@ -262,7 +339,7 @@ const SITE = {
       paths.forEach(armDraw);
       introTl = gsap.timeline({ defaults: { ease: "power3.out" } });
       introTl.to(paths, { attr: { "stroke-dashoffset": 0 }, duration: 1.7, stagger: 0.1, ease: "power2.inOut" }, 0);
-      introTl.from(page.querySelectorAll(".float-card"), { y: 28, autoAlpha: 0, rotation: -4, stagger: 0.1, duration: 0.7 }, 0.25);
+      orbitHero(page.querySelector(".hero-scene"));
       introTl.from(page.querySelectorAll(".word > span"), { yPercent: 110, stagger: 0.028, duration: 0.72 }, 0.12);
       introTl.from(page.querySelectorAll(".hero-actions .btn, .hero .fine, .strip"), { y: 14, autoAlpha: 0, stagger: 0.05, duration: 0.45 }, 0.4);
       if (finePointer) {
